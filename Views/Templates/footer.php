@@ -10,7 +10,7 @@
 <footer class="sticky-footer bg-white">
     <div class="container my-auto">
         <div class="copyright text-center my-auto">
-            <span>Copyright &copy; www.indexingenieria.com <?= date('Y') ?></span>
+            <span>Copyright &copy; Soft-Rarm <?= date('Y') ?></span>
         </div>
     </div>
 </footer>

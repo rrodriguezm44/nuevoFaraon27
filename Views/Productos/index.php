@@ -1,4 +1,5 @@
 <?php require "Views/Templates/header.php"; ?>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet">
 <h1>Productos</h1>
 <button class="btn btn-success btn-sm" type="button" onclick="frmProductos()"><i class="fas fa-plus"></i> Nuevo producto</button>
 <table class="table" id="tblProductos">
@@ -91,4 +92,13 @@
         </div>
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js" defer></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        $("#id_categoria, #id_medida").select2({
+            dropdownParent: $("#productoModal"),
+            width: "100%"
+        });
+    });
+</script>
 <?php require "Views/Templates/footer.php"; ?>

@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>VENTAS</title>
+    <title>Faraon <?php echo date('Y'); ?></title>
 
     <!-- Custom fonts for this template-->
     <link href="<?= base_url ?>Assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -19,10 +19,10 @@
     <link href="<?= base_url ?>Assets/css/sb-admin-2.min.css" rel="stylesheet">
 
     <!-- Datatables -->
-    <link rel="stylesheet" href="<?=base_url?>Assets/css/datatables.min.css">
+    <link rel="stylesheet" href="<?= base_url ?>Assets/css/datatables.min.css">
 
     <!-- SweetAlert2 -->
-    <link rel="stylesheet" href="<?=base_url?>Assets/css/sweetalert2.min.css">
+    <link rel="stylesheet" href="<?= base_url ?>Assets/css/sweetalert2.min.css">
 
 </head>
 
@@ -39,7 +39,7 @@
                 <div class="sidebar-brand-icon">
                     <i class="fas fa-shopping-cart"></i>
                 </div>
-                <div class="sidebar-brand-text mx-3">VENTAS</div>
+                <div class="sidebar-brand-text mx-3">Faraon DB</div>
             </a>
 
             <!-- Divider -->
@@ -59,22 +59,23 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
                     <i class="fas fa-fw fa-cog"></i>
-                    <span>Parametros</span>
+                    <span>Registros</span>
                 </a>
                 <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="<?=base_url?>Usuarios">Usuarios</a>
-                        <a class="collapse-item" href="<?=base_url?>Cajas">Cajas</a>
-                        <a class="collapse-item" href="<?=base_url?>Clientes">Clientes</a>
-                        <a class="collapse-item" href="<?=base_url?>Categorias">Categorias</a>
-                        <a class="collapse-item" href="<?=base_url?>Medidas">Medidas</a>
+                        <a class="collapse-item" href="<?= base_url ?>Usuarios">Usuarios</a>
+                        <a class="collapse-item" href="<?= base_url ?>Cajas">Cajas</a>
+                        <a class="collapse-item" href="<?= base_url ?>Clientes">Clientes</a>
+                        <a class="collapse-item" href="<?= base_url ?>Categorias">Categorias</a>
+                        <a class="collapse-item" href="<?= base_url ?>SubCategorias">SubCategorias</a>
+                        <a class="collapse-item" href="<?= base_url ?>Medidas">Medidas</a>
                     </div>
                 </div>
             </li>
 
             <!-- Nav Item - Charts -->
             <li class="nav-item">
-                <a class="nav-link" href="<?=base_url?>Productos">
+                <a class="nav-link" href="<?= base_url ?>Productos">
                     <i class="fab fa-product-hunt"></i>
                     <span>Productos</span></a>
             </li>
@@ -86,10 +87,16 @@
                 </a>
                 <div id="collapseVenta" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="<?=base_url?>Ventas">Facturas</a>
-                        <a class="collapse-item" href="<?=base_url?>Ventas/nueva_venta">Nueva venta</a>
+                        <a class="collapse-item" href="<?= base_url ?>Ventas">Facturas</a>
+                        <a class="collapse-item" href="<?= base_url ?>Ventas/nueva_venta">Nueva venta</a>
                     </div>
                 </div>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+                    <i class="fas fa-book"></i>
+                    <span>Inventarios</span></a>
             </li>
 
             <!-- Divider -->
