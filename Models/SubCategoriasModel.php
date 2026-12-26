@@ -1,7 +1,7 @@
 <?php
 class SubCategoriasModel extends Query
 {
-    private $nombre_subcategoria, $codigoProducto, $id_subcategoria, $estado;
+    private $nombre_subcategoria, $id_categoria, $id_subcategoria, $estado;
     public function __construct()
     {
         parent::__construct();
@@ -24,51 +24,51 @@ class SubCategoriasModel extends Query
         return $data;
     }
 
-    // public function registrar(string $nombre_categoria, string $codigoProducto)
-    // {
-    //     $this->nombre_categoria = $nombre_categoria;
-    //     $this->codigoProducto = $codigoProducto;
-    //     $sql = "insert into subcategorias (nombre_categoria) values (?)";
-    //     $datos = array($this->nombre_categoria, $this->codigoProducto);
-    //     $data = $this->save($sql, $datos);
-    //     if ($data == 1) {
-    //         $res = "ok";
-    //     } else {
-    //         $res = "error";
-    //     }
-    //     return $res;
-    // }
+    public function registrar(string $nombre_subcategoria, string $id_categoria)
+    {
+        $this->nombre_subcategoria = $nombre_subcategoria;
+        $this->id_categoria = $id_categoria;
+        $sql = "insert into subcategorias (nombre_subcategoria, id_categorias) values (?, ?)";
+        $datos = array($this->nombre_subcategoria, $this->id_categoria);
+        $data = $this->save($sql, $datos);
+        if ($data == 1) {
+            $res = "ok";
+        } else {
+            $res = "error";
+        }
+        return $res;
+    }
 
-    // public function getCategoriaId(int $id)
-    // {
-    //     $sql = "select * from categorias where id_categoria='" . $id . "'";
-    //     $data = $this->select($sql);
-    //     return $data;
-    // }
+    public function getSubCategoriaId(int $id)
+    {
+        $sql = "select * from subcategorias where subcategoria_id='" . $id . "'";
+        $data = $this->select($sql);
+        return $data;
+    }
 
-    // public function modificar(string $nombre_categoria, string $codigoProducto, int $id_categoria)
-    // {
-    //     $this->nombre_categoria = $nombre_categoria;
-    //     $this->codigoProducto = $codigoProducto;
-    //     $this->id_categoria = $id_categoria;
-    //     $sql = "update categorias set nombre_categoria=?, codigoProducto=? where id_categoria=?";
-    //     $datos = array($this->nombre_categoria, $this->codigoProducto, $this->id_categoria);
-    //     $data = $this->save($sql, $datos);
-    //     if ($data == 1) {
-    //         $res = "modificado";
-    //     } else {
-    //         $res = "error";
-    //     }
-    //     return $res;
-    // }
+    public function modificar(string $nombre_subcategoria, string $id_categoria, int $id_subcategoria)
+    {
+        $this->nombre_subcategoria = $nombre_subcategoria;
+        $this->id_categoria = $id_categoria;
+        $this->id_subcategoria = $id_subcategoria;
+        $sql = "update subcategorias set nombre_subcategoria=?, id_categorias=? where subcategorias_id=?";
+        $datos = array($this->nombre_subcategoria, $this->id_categoria, $this->id_subcategoria);
+        $data = $this->save($sql, $datos);
+        if ($data == 1) {
+            $res = "modificado";
+        } else {
+            $res = "error";
+        }
+        return $res;
+    }
 
-    // public function cambio_estado($estado, $id)
-    // {
-    //     $this->id_categoria = $id;
-    //     $this->estado = $estado;
-    //     $sql = "update categorias set categoria_estado=? where id_categoria=?";
-    //     $datos = array($this->estado, $this->id_categoria);
-    //     $data = $this->save($sql, $datos);
-    //     return $data;
-    // }
+    public function cambio_estado($estado, $id)
+    {
+        $this->id_subcategoria = $id;
+        $this->estado = $estado;
+        $sql = "update subcategorias set subcategoria_estado=? where id_subcategorias=?";
+        $datos = array($this->estado, $this->id_subcategoria);
+        $data = $this->save($sql, $datos);
+        return $data;
+    }
 }

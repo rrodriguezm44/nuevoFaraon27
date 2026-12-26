@@ -47,7 +47,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-                    <button type="submit" id="boton" class="btn btn-primary" onclick="registroCategoria(event)">Guardar</button>
+                    <button type="submit" id="boton" class="btn btn-primary" onclick="registroSubCategoria(event)">Guardar</button>
                 </div>
             </form>
         </div>

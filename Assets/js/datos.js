@@ -713,16 +713,16 @@ function frmSubCategorias() {
 
 function registroSubCategoria(e) {
   e.preventDefault();
-  const nombre_categoria = document.getElementById("nombre_categoria");
-  const codigoProducto = document.getElementById("codigoProducto");
-  if (nombre_categoria.value == "" || codigoProducto.value == "") {
+  const nombre_categoria = document.getElementById("nombre_subcategoria");
+  const id_categoria = document.getElementById("id_categoria");
+  if (nombre_subcategoria.value == "" || id_categoria.value == "") {
     Swal.fire({
       title: "Los campos son obligatorios",
       icon: "warning",
     });
   } else {
-    const url = base_url + "Categorias/registrar";
-    const frm = document.getElementById("frmCategorias");
+    const url = base_url + "SubCategorias/registrar";
+    const frm = document.getElementById("frmSubCategorias");
     const http = new XMLHttpRequest();
     http.open("POST", url, true);
     http.send(new FormData(frm));
@@ -736,8 +736,8 @@ function registroSubCategoria(e) {
             showConfirmButton: false,
             timer: 2000,
           });
-          $("#categoriaModal").modal("hide");
-          tblCategorias.ajax.reload();
+          $("#subcategoriaModal").modal("hide");
+          tblSubCategorias.ajax.reload();
         } else if (res == "modif") {
           Swal.fire({
             title: "Datos actualizados con éxito",
@@ -745,8 +745,8 @@ function registroSubCategoria(e) {
             showConfirmButton: false,
             timer: 2000,
           });
-          $("#categoriaModal").modal("hide");
-          tblCategorias.ajax.reload();
+          $("#subcategoriaModal").modal("hide");
+          tblSubCategorias.ajax.reload();
         } else {
           Swal.fire({
             title: "ERROR...!",
@@ -759,25 +759,26 @@ function registroSubCategoria(e) {
   }
 }
 
-function btnEditarCategoria(id) {
-  document.getElementById("title").innerHTML = "Editar categoria";
+function btnEditarSubCategoria(id) {
+  document.getElementById("title").innerHTML = "Editar subcategoria";
   document.getElementById("boton").innerHTML = "Actualizar";
-  const url = base_url + "Categorias/getCategoriaId/" + id;
+  const url = base_url + "SubCategorias/getSubCategoriaId/" + id;
   const http = new XMLHttpRequest();
   http.open("GET", url, true);
   http.send();
   http.onreadystatechange = function () {
     if (this.readyState == 4 && this.status == 200) {
       const res = JSON.parse(this.responseText);
-      document.getElementById("id_categoria").value = res.id_categoria;
-      document.getElementById("nombre_categoria").value = res.nombre_categoria;
-      document.getElementById("codigoProducto").value = res.codigoProducto;
-      $("#categoriaModal").modal("show");
+      document.getElementById("subcategoria_id").value = res.subcategorias_id;
+      document.getElementById("nombre_subcategoria").value =
+        res.nombre_subcategoria;
+      document.getElementById("id_categoria").value = res.id_categorias;
+      $("#subcategoriaModal").modal("show");
     }
   };
 }
 
-function btnInactivarCategoria(id) {
+function btnInactivarSubCategoria(id) {
   Swal.fire({
     title: "¿Esta seguro de inactivar el registro?",
     icon: "warning",
@@ -788,7 +789,7 @@ function btnInactivarCategoria(id) {
     cancelButtonText: "Cancelar",
   }).then((result) => {
     if (result.isConfirmed) {
-      const url = base_url + "Categorias/inactivar/" + id;
+      const url = base_url + "SubCategorias/inactivar/" + id;
       const http = new XMLHttpRequest();
       http.open("GET", url, true);
       http.send();
@@ -800,14 +801,14 @@ function btnInactivarCategoria(id) {
             timer: 2000,
             showConfirmButton: false,
           });
-          tblCategorias.ajax.reload();
+          tblSubCategorias.ajax.reload();
         }
       };
     }
   });
 }
 
-function btnActivarCategoria(id) {
+function btnActivarSubCategoria(id) {
   Swal.fire({
     title: "¿Esta seguro de activar el registro?",
     icon: "warning",
@@ -818,7 +819,7 @@ function btnActivarCategoria(id) {
     cancelButtonText: "Cancelar",
   }).then((result) => {
     if (result.isConfirmed) {
-      const url = base_url + "Categorias/activar/" + id;
+      const url = base_url + "SubCategorias/activar/" + id;
       const http = new XMLHttpRequest();
       http.open("GET", url, true);
       http.send();

@@ -29,21 +29,21 @@ class SubCategorias extends Controller
 
     public function registrar()
     {
+        $subcategoria_id = $_POST['subcategoria_id'];
+        $nombre_subcategoria = $_POST['nombre_subcategoria'];
         $id_categoria = $_POST['id_categoria'];
-        $nombre_categoria = $_POST['nombre_categoria'];
-        $codigoProducto = $_POST['codigoProducto'];
-        if (empty($nombre_categoria) || empty($codigoProducto)) {
+        if (empty($nombre_subcategoria) || empty($id_categoria)) {
             $msg = "Todos los campos son obligatorios";
         } else {
-            if ($id_categoria == "") {
-                $data = $this->model->registrar($nombre_categoria, $codigoProducto);
+            if ($subcategoria_id == "") {
+                $data = $this->model->registrar($nombre_subcategoria, $id_categoria);
                 if ($data == "ok") {
                     $msg = "si";
                 } else {
                     $msg = "Error al registrar el dato";
                 }
             } else {
-                $data = $this->model->modificar($nombre_categoria, $codigoProducto, $id_categoria);
+                $data = $this->model->modificar($nombre_subcategoria, $id_categoria);
                 if ($data == "modificado") {
                     $msg = "modif";
                 } else {
